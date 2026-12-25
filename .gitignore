@@ -1,8 +1,0 @@
-local-only/
-__pycache__/
-*.pyc
-*.sqlite*
-选课名单.json
-*.log
-.env
-.DS_Store
