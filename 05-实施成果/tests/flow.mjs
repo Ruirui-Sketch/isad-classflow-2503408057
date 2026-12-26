@@ -1,0 +1,24 @@
+// 复核离线体验页使用了工作台同一份飞行逻辑，并模拟浏览器动画结束事件。
+import {parseHTML} from './linkedom.mjs';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync('验证记录/弹幕体验.html','utf-8');
+assert.ok(html.includes(fs.readFileSync('flow.js','utf-8')));
+assert.match(html,/@keyframes cfSlideGlide\{from\{transform:translateX\(100cqw\)\}to\{transform:translateX\(-105%\)/);
+const {window,document}=parseHTML(html), timers=[];
+const ctx=vm.createContext({window,document,setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},clearTimeout:()=>{}});
+vm.runInContext(document.querySelector('script').textContent,ctx);
+const get=k=>document.getElementById(k);
+const items=()=>Array.from(document.querySelectorAll('.flight'));
+timers.slice().filter(t=>t.ms<=1300).forEach(t=>t.fn());
+assert.equal(items().length,3);assert.equal(new Set(items().map(n=>n.dataset.lane)).size,3);
+const send=t=>{get('phrase').value=t;get('form').onsubmit({preventDefault(){}})};
+send('<b>排队</b>');assert.equal(items().length,3);
+items()[0].dispatchEvent(new window.Event('animationend'));
+assert.equal(items().length,3);assert.equal(items()[2].textContent,'<b>排队</b>');assert.equal(items()[2].children.length,0);
+get('recent').querySelector('button').click();assert.equal(items().length,2);
+get('clear').click();assert.equal(items().length,0);assert.ok(!get('send').disabled);
+send('在第一页');get('next').click();assert.equal(items().length,0);assert.match(get('page').textContent,/2/);
+get('gate').click();assert.ok(get('send').disabled);get('gate').click();assert.equal(items().length,0);
+console.log('PASS V33-05 离线体验页与工作台共用动画代码。三轨、排队、动画结束、纯文本、撤下、清屏、翻页和开关的 DOM 断言通过。');

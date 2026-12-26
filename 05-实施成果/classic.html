@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClassFlow · 课堂工作台</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/classflow-cloud.js"></script>
+<script defer src="/classflow.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a href="/v33">← 返回新版 3.3 首页</a><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+    <rect width="40" height="40" rx="11" fill="#146456"/><path d="M8 10L19 14V32L8 28Z" fill="#fff"/><path d="M22 14L32 10V16L22 20ZM22 23L32 19V25L22 29Z" fill="#e3ee99"/>
+  </svg> ClassFlow</div>
+  <span class="course">信息系统分析与设计</span>
+  <span class="local"><i></i> 本机模拟课堂</span>
+</div></header>
+<main class="wrap">
+<section class="cover">
+  <div><p class="tag">课堂号　DEMO01</p><h1>课堂工作台</h1>
+    <p>核对课前名单，查看随堂练习的作答分布。</p>
+    <button class="student" data-open="student">学生进入课堂　↗</button>
+  </div>
+  <svg class="art" viewBox="0 0 410 220" aria-hidden="true">
+    <path d="M15 185L338 202L395 158L80 139Z" fill="#144e48"/>
+    <g transform="translate(36 31) rotate(-10 100 75)"><rect x="4" y="7" width="186" height="143" rx="11" fill="#0d433b"/>
+    <rect width="186" height="143" rx="11" fill="#e7f2a7"/><path d="M14 0V143" stroke="#aac968" stroke-width="2"/>
+    <path d="M37 38h18v18H37zM37 76h18v18H37z" stroke="#286d5b" fill="none" stroke-width="3"/>
+    <path d="M42 44l6 6 13-19M42 83l6 6 13-19" fill="none" stroke="#286d5b" stroke-width="4"/>
+    <path d="M72 46h74M72 84h57" stroke="#408371" stroke-width="7" stroke-linecap="round"/></g>
+    <g transform="translate(177 47) rotate(8 95 65)">
+    <rect x="4" y="8" width="191" height="137" rx="11" fill="#0c4941"/><rect width="191" height="137" rx="11" fill="#fffdf3"/>
+    <path d="M26 111H167" stroke="#b4c6bd" stroke-width="2"/>
+    <rect x="38" y="68" width="23" height="41" rx="4" fill="#93cbbb"/><rect x="81" y="35" width="23" height="74" rx="4" fill="#177864"/><rect x="124" y="53" width="23" height="56" rx="4" fill="#f1b05e"/>
+    </g><circle cx="351" cy="47" r="27" fill="#fac076"/><path d="M338 47l10 10 17-21" stroke="#164b44" fill="none" stroke-linecap="round" stroke-width="5"/>
+  </svg>
+</section>
+<h2>教师工具</h2>
+<section class="cards">
+<article>
+  <span class="tile">A1　课前</span><h3>名单导入与核对</h3>
+  <p>检查重复学号与格式问题，标记待补录的专业。</p>
+  <div class="actions"><button class="cf-btn" data-open="sample">预览四行示例</button><button class="cf-btn ghost" data-open="roster">名单与考勤</button></div>
+</article>
+<article>
+  <span class="tile gold">A4　课中</span><h3>随堂答题统计</h3>
+  <p>选择 Q07 查看改答后的分布，选择 Q08 看空状态。</p>
+  <div class="actions"><button class="cf-btn" data-open="teacher">进入教师面板</button><span>登录码见启动目录</span></div>
+</article>
+</section>
+<section class="extras">
+<button data-open="export">模拟上传　↗</button>
+<button data-open="danmaku">本机弹幕　↗</button>
+<button data-open="practice">教材练习　↗</button>
+</section>
+<p class="fine">仅用虚构数据。课堂互动与上传在本机处理，教材练习链接需联网。师生同时演示请另开隐私窗口。</p>
+</main>
+</body>
+</html>

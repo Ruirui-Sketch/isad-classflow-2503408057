@@ -1,0 +1,379 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClassFlow 3.3 · 试发一条弹幕</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:#193d37}
+/* 新版各页使用同一套字号、表单尺寸和键盘焦点。 */
+.v2{--ink:#183735;--teal:#12675d;--muted:#586f70;--line:#dae5e1;--soft:#e8f5ee;
+ background-color:#f5f7f4;background-image:radial-gradient(#b5cbc448 .85px,transparent 1px);background-size:21px 21px;min-height:100vh;font-size:15px;overflow-wrap:anywhere}
+.v2 a{text-decoration:none}
+.v2 button,.v2 a,.v2 input,.v2 select,.v2 textarea{transition:background .16s,box-shadow .16s,transform .16s}
+.v2 a:hover,.v2 button:hover:not(:disabled){filter:none;background-color:#e8f3ed}
+.v2 :focus-visible{outline:3px solid #ad650f;outline-offset:3px}
+.v2 h1,.v2 h2,.v2 p{margin:0}
+.v2 h1{font-size:clamp(25px,3.5vw,34px);letter-spacing:-.6px}
+.v2 h2{font-size:20px;line-height:1.5}
+.v2 p,.v2 small,.v2 .help{color:var(--muted);line-height:1.72}
+.v2 small,.v2 .help{font-size:13px}
+.v2 button,.v2 .act,.v2 nav a{min-width:44px;min-height:44px;font-size:14px}
+.v2 input:not([type=checkbox]),.v2 select,.v2 textarea{padding:10px 13px;border:1px solid #b8cbc6;min-width:0;min-height:45px;border-radius:10px;font-size:15px;font-weight:400;background:white}
+.v2 label{display:grid;gap:7px;margin:15px 0;font-size:14px;font-weight:650;min-width:0}
+.v2 input::placeholder,.v2 textarea::placeholder{color:#657d79}
+.v2 .mast,.v2 .logo,.v2 .inside,.v2 .minilinks,.v2 .line,.v2 .topic,.v2 .rosterRow,.v2 .bottom,.v2 .row,.v2 #caption,.v2 .who,.v2 nav a,.v2 nav button,.v2 .hero,.v2 .steps,.v2 .opt,.v2 .pick,.v2 .inline{display:flex;align-items:center;gap:12px}
+.v2 .row,.v2 .line,.v2 #caption,.v2 .bottom{flex-wrap:wrap}
+.v2 .mast{background:#ffffffef;border-bottom:1px solid var(--line);padding:16px max(4vw,calc((100% - 1320px)/2));gap:24px}
+.v2 .logo{font-size:22px;font-weight:800;letter-spacing:-.8px;color:var(--ink);gap:10px}
+.v2 .courseName{padding-left:24px;border-left:1px solid var(--line);font-size:14px;color:var(--muted)}
+.v2 .indicator,.v2 .pill{background:var(--soft);color:var(--teal);border-radius:100px;font-size:13px;padding:5px 12px;font-weight:600;white-space:nowrap}
+.v2 .indicator{margin-left:auto}
+.v2 .indicator:before{display:inline-block;content:"";width:8px;height:8px;border-radius:100%;background:#1b8c66;margin-right:8px}
+.v2 .pill.amber{background:#fff0cd;color:#825215}
+.v2 .welcome{width:min(890px,92%);margin:clamp(45px,9vh,110px) auto 40px;text-align:center}
+.v2 .welcome h1{font-size:clamp(35px,4.3vw,51px);margin:6px 0}
+.v2 .welcome>p{font-size:17px}
+.v2 .tagline{font-size:14px;letter-spacing:3px;color:var(--teal);font-weight:650}
+.v2 .tagline:before,.v2 .tagline:after{display:inline-block;vertical-align:middle;content:"";width:32px;height:1px;background:#90b6aa;margin:0 13px}
+.v2 .roles{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:36px 0 28px}
+.v2 .role,.v2 .sheet,.v2 .nums>div,.v2 .hero{background:white;border:1px solid var(--line);box-shadow:0 5px 15px #24473704;border-radius:18px}
+.v2 .role{overflow:hidden;text-align:left;border-radius:24px;box-shadow:0 9px 24px #1335290a}
+.v2 .role:hover{transform:translateY(-5px);box-shadow:0 14px 28px #1a433518;background:white}
+.v2 .board,.v2 .hero{background:#dff2e7}
+.v2 .book,.v2 .goldbg{background:#fff0d2}
+.v2 .drawing{display:grid;place-items:center;padding:18px 12px}
+.v2 .drawing svg{width:min(100%,365px);height:auto}
+.v2 .inside{justify-content:space-between;background:white;padding:23px 27px}
+.v2 .inside b,.v2 .inside span,.v2 .who small,.v2 .nums b,.v2 .lessonGrid b{display:block}
+.v2 .inside b{font-size:25px;color:var(--ink)}
+.v2 .inside span{font-size:14px;color:var(--muted);margin-top:4px}
+.v2 .inside strong,.v2 .who>span,.v2 .avatar,.v2 .pick strong,.v2 .opt strong,.v2 .num{display:grid;place-items:center;border-radius:14px;background:var(--soft);color:var(--teal);min-width:44px;height:44px;font-size:17px;font-weight:700;flex:none}
+.v2 .inside strong{border-radius:50%;background:var(--teal);color:white;font-size:21px}
+.v2 .book strong{background:#f4c271;color:#493710}
+.v2 .minilinks{gap:22px;justify-content:center;margin:0 0 14px;font-size:14px;font-weight:600}
+.v2 .minilinks i{height:14px;border-left:1px solid #bed1c9}
+.v2 .entry{width:min(830px,92%);margin:10vh auto;display:grid;grid-template-columns:1fr 1.2fr;overflow:hidden;padding:0}
+.v2 .entry form{padding:40px;min-width:0}
+.v2 .entry h1{margin:6px 0 23px}
+.v2 .entry .act{width:100%;margin-top:18px}
+.v2 .entry p{font-size:14px}
+.v2 .layout{max-width:1380px;display:grid;grid-template-columns:213px minmax(0,1fr);gap:clamp(24px,3.5vw,55px);margin:auto;padding:32px 4vw 65px}
+.v2 aside{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 35px);overflow:auto;background:#ffffffeb;border:1px solid var(--line);border-radius:18px;padding:13px}
+.v2 .who{padding:9px 6px 19px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.v2 .who>span{background:var(--ink);color:white}
+.v2 nav a,.v2 nav button{color:#405b59;padding:12px 14px;font-size:15px;font-weight:550;margin:4px 0;border-radius:10px;width:100%}
+.v2 nav [aria-current=page],.v2 nav [aria-current=page]:hover{background:var(--teal);color:white}
+.v2 nav button{margin-top:14px;color:var(--muted);border-top:1px solid var(--line)}
+.v2 .desk{min-width:0}
+.v2 #caption,.v2 .line,.v2 .hero{justify-content:space-between}
+.v2 #caption{margin:0 0 22px}
+.v2 #caption p{margin-top:5px}
+.v2 .act,.v2 .textbtn{font-weight:650;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:10px 17px}
+.v2 .act{background:var(--teal);color:white}
+.v2 .act:hover:not(:disabled){background:#0a5049;color:white}
+.v2 .act.lite{background:white;color:#165f56;border:1px solid #bfd2ca}
+.v2 .act.link,.v2 .textbtn{color:var(--teal);background:transparent;padding:7px 10px}
+.v2 .act.lite:hover,.v2 .act.link:hover,.v2 .textbtn:hover{background:var(--soft);color:var(--ink)}
+.v2 .sheet:not(.entry){padding:clamp(17px,2.4vw,30px);min-width:0}
+.v2 #content>.sheet+.sheet{margin-top:16px}
+.v2 .hero{padding:19px 30px;border-color:#cde3d5}
+.v2 .hero h2{font-size:clamp(20px,2.4vw,26px);margin:8px 0}
+.v2 .hero .act{margin-top:18px}
+.v2 .hero svg{width:36%;max-width:311px}
+.v2 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));margin:18px 0;gap:12px}
+.v2 .nums>div{padding:16px 18px;font-size:13px;color:var(--muted)}
+.v2 .nums b{color:var(--ink);font-size:23px;margin-top:5px}
+.v2 .sheet .nums>div{background:#f7f9f7;border:0;box-shadow:none;border-radius:11px}
+.v2 .help,.v2 .sheet>p,.v2 .blank p{margin:8px 0 15px}
+.v2 .blank{text-align:center;padding:38px 15px}
+.v2 .blank>b{font-size:21px}
+.v2 .bottom{margin-top:20px;justify-content:flex-end;border-top:1px solid var(--line);padding-top:18px}
+.v2 .err{color:#a2351b;margin:9px 0;font-size:14px}
+.v2 .rosterRow,.v2 .topic{border-top:1px solid var(--line);padding:17px 4px;flex-wrap:wrap}
+.v2 .rosterRow{padding:11px 10px}
+.v2 .stretch{flex:1;min-width:125px}
+.v2 .stretch p{font-size:13px;margin-top:3px}
+.v2 .num{font-size:14px;background:#eef2f2;color:#45605f}
+.v2 .duo{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}
+.v2 .duo label:first-child{margin-top:0}
+.v2 .opt input{flex:1}
+.v2 .mock,.v2 .pick{width:100%;background:white;border:1px solid var(--line);padding:14px;border-radius:13px;margin:12px 0;text-align:left}
+.v2 .paper{background:#edf5f0}
+.v2 #mock h2,.v2 .stem{margin:20px 0}
+.v2 .pick{font-size:16px}
+.v2 .pick[aria-pressed=true]{background:#e7f7ef;border:2px solid var(--teal);padding:13px}
+.v2 .pick[aria-pressed=true] strong,.v2 .tabs [aria-pressed=true]{color:white;background:var(--teal)}
+.v2 .note,.v2 .samplebox,.v2 .editBox{border-radius:14px;background:#edf7f1;padding:19px;margin:15px 0}
+.v2 .samplebox{padding:35px 22px;border:1px dashed #99c4b4}
+.v2 .samplebox b{font-size:19px}
+.v2 .editBox{flex:1}
+.v2 .editFields,.v2 .lessonGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px}
+.v2 .steps{margin-bottom:25px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.v2 .steps span{font-size:14px;color:var(--muted);flex:1}
+.v2 .steps i{background:#edf2ee;display:inline-grid;border-radius:50%;place-items:center;margin-right:8px;font-style:normal;width:26px;height:26px}
+.v2 .steps .here{font-weight:700;color:var(--teal)}
+.v2 .here i{background:var(--teal);color:white}
+.v2 .tabs{background:#f0f4f2;padding:4px;display:flex;gap:4px;border-radius:12px;margin:20px 0}
+.v2 .tabs button{flex:1}
+.v2 .dupe{background:#fff7dc}.v2 .bad{background:#fff0ea}
+.v2 .mapping{margin:14px 0}
+.v2 .answerbar{margin:18px 0}
+.v2 .answerbar progress{width:100%;height:13px;accent-color:#8098ad;border:0}
+.v2 progress::-webkit-progress-bar{background:#edf0ee;border-radius:20px}
+.v2 progress::-webkit-progress-value{background:#8098ad;border-radius:20px}
+.v2 .correct progress{accent-color:#137a68}
+.v2 .correct progress::-webkit-progress-value{background:#137a68}
+.v2 .library{margin:45px auto;width:min(960px,92%)}
+.v2 .lessonGrid{grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}
+.v2 .lessonGrid span{font-size:13px;color:var(--muted)}
+.v2 .lessonGrid b{font-size:18px;margin-top:7px}
+@media(max-width:960px){
+ .v2 .layout{grid-template-columns:100%;gap:18px;padding-top:15px}
+ .v2 aside{position:static;padding:8px;overflow:visible}
+ .v2 nav{display:flex;gap:6px;overflow:auto}
+ .v2 nav a,.v2 nav button{flex:none;width:auto;white-space:nowrap;gap:6px;margin:0;border:0;padding:8px 12px}
+ .v2 .who{display:none}.v2 .mast{gap:12px}
+}
+@media(max-width:720px){
+ .v2 .roles,.v2 .entry,.v2 .duo{grid-template-columns:1fr;gap:16px}
+ .v2 .role{display:flex;align-items:center;border-radius:17px}
+ .v2 .inside{flex:1;text-align:left;padding:18px 12px;align-self:stretch;gap:5px}
+ .v2 .inside b{font-size:21px}.v2 .inside span{font-size:13px}
+ .v2 .inside strong{min-width:32px;height:32px;font-size:16px}
+ .v2 .role .drawing{width:31%;padding:5px}
+ .v2 .entry{margin-top:22px;gap:0}
+ .v2 .entry form{padding:24px}
+ .v2 .entry svg{max-width:185px}
+ .v2 .mast{padding:12px 3.5%;gap:8px}
+ .v2 .logo{font-size:17px;gap:6px}.v2 .logo svg{width:28px}
+ .v2 .indicator{font-size:11px;padding:5px 8px}
+ .v2 #home{font-size:12px}.v2 .courseName,.v2 .hero svg{display:none}
+ .v2 .hero{padding:22px}.v2 .lessonGrid{grid-template-columns:1fr 1fr}
+ .v2 .steps span{display:grid;justify-items:center;font-size:12px;gap:5px}
+ .v2 .steps i{margin:0}
+ .v2 .tabs button{font-size:13px;padding:5px}
+ .v2 .rosterRow,.v2 .topic{gap:7px}
+ .v2 .rosterRow .stretch,.v2 .topic .stretch{min-width:110px}
+ .v2 .topic .stretch{flex-basis:72%}
+ .v2 .act{padding:10px 12px}
+ .v2 #search{width:100%}
+ .v2 .nums>div{padding:13px}
+ .v2 .nums b{font-size:19px}
+ .v2 .editFields{gap:0}
+ .v2 .role:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.v2 *{transition:none!important}.v2 .cf-danmaku-item{animation:none;left:15%}}
+/* 课程区与互动区不叠放，讲义文字增多时卡片自然增高。 */
+.v2 #stage{border-radius:20px;overflow:hidden;margin-bottom:20px;box-shadow:0 8px 25px #1642330a}
+.v2 .slide{background:radial-gradient(circle at 92% 24%,#267568 0,transparent 36%),linear-gradient(120deg,#123f37,#12534a);color:#fff;padding:clamp(20px,3vw,40px)}
+.v2 .slide .line,.v2 .pager,.v2 #channel+.act{justify-content:space-between}
+.v2 .slide .line{color:#c0edce;font-size:14px;letter-spacing:1px}
+.v2 .slide h2{color:white;font-size:clamp(25px,3.2vw,38px);margin:24px 0 12px;letter-spacing:-.6px}
+.v2 .slide p{font-size:clamp(16px,1.6vw,20px);color:#edf7f3;max-width:43em;white-space:pre-wrap}
+.v2 .slide .hint{color:#e6f6c2;border-left:3px solid #c6ed8d;padding-left:14px;margin-top:28px;line-height:1.75}
+.v2 .project{padding:4vh 4vw;max-width:1700px;margin:auto}
+.v2 .project .slide{min-height:58vh;display:flex;flex-direction:column;justify-content:center;padding:5vw}
+.v2 .project .slide h2{font-size:clamp(29px,4.2vw,64px)}
+.v2 .project .slide p,.v2 .project .hint{font-size:clamp(20px,2.3vw,36px)}
+.v2 .project .slide .line,.v2 .project strong{font-size:clamp(16px,1.6vw,28px)}
+.v2 .pager,.v2 #editor{margin-bottom:20px}
+.v2 .pager #editSlide,.v2 #send{margin-left:auto}
+.v2 .pager{justify-content:start}
+.v2 .after,.v2 #posts{margin:16px 0}
+.v2 details{padding:8px 0;border-top:1px solid var(--line)}
+.v2 summary{cursor:pointer;min-height:44px;line-height:1.6;color:var(--teal);font-weight:600;padding:10px 0}
+.v2 #feed .note{border-top:1px solid var(--line);padding:15px 0;background:white;border-radius:0}
+.v2 .note p{margin:6px 0 14px;color:var(--ink);white-space:pre-wrap}
+.v2 .note .response{background:var(--soft);padding:12px 16px;border-radius:10px;color:var(--teal)}
+.v2 .note .stretch{flex:1;min-width:min(200px,100%)}
+.v2 #receipt{color:var(--teal);font-weight:600}
+.v2 #receipt:empty,.v2 #posts:empty{display:none}
+@media(max-width:640px){
+ .v2 .pager{gap:6px}
+ .v2 .pager .act,.v2 .modes .act{padding-inline:10px}
+ .v2 .modes{gap:8px}
+ .v2 .modes .act{flex:auto}
+ .v2 .project{padding:12px}
+}
+.skipList{max-height:17rem;overflow:auto;overflow-wrap:anywhere}
+.coverBox{padding:1rem 1.15rem;border-radius:16px;background:#eef6f5;border:1px solid #c1ded9;margin:1rem 0;color:#163e3a}
+.coverBox .row{align-items:center;gap:12px;flex-wrap:wrap}
+.coverBox code{font-size:1.1rem;letter-spacing:.05em}
+.coverBox input{width:8rem;display:inline-block;margin-inline-start:.6rem}
+.coverBox small,.coverBox p,.risk{line-height:1.65}
+.risk{padding:.7rem 1rem;background:#fff4e2;border-radius:12px;color:#7a4105}
+#activity p{padding-block:.5rem;border-bottom:1px solid #e1eae8}
+#records .rosterRow,.rosterRow.dupe{flex-wrap:wrap}
+#records .stretch,.rosterRow.dupe .stretch{min-width:10rem;overflow-wrap:anywhere}
+@media(max-width:560px){.coverBox .line{flex-wrap:wrap}.coverBox .act{width:100%}.skipList{max-height:14rem}}
+
+
+/* 3.2 教师工作区：只显示本课提醒，样题单独查看。 */
+.v2 [hidden]{display:none!important}
+.quick32{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block:18px}
+.quick32 a{display:grid;gap:6px;background:#fff;border:1px solid var(--line);padding:18px;border-radius:17px;color:var(--ink)}
+.quick32 a:hover{border-color:#549382;transform:translateY(-2px)}
+.quick32 span{font-size:12px;letter-spacing:1px;color:#0c6557}
+.quick32 b{font-size:18px;line-height:1.45}
+.v2 .why32{border-left:4px solid #b3742e;padding:14px 16px;border-radius:3px 12px 12px 3px;background:#fff6e6;margin-top:16px}
+.v2 .why32 p{margin-top:4px;color:#72471c}
+.v2 .filter32 button[aria-pressed=true]{background:#146c61;color:#fff}
+.v2 button.act,.v2 .textbtn,.v2 a.act,.v2 summary{min-height:42px;min-width:42px}
+.v2 summary{line-height:1.5;cursor:pointer;padding:9px 0}
+.v2 .topic>.stretch{overflow-wrap:anywhere;min-width:0}
+.v2 .filter32 button{padding-inline:6px}
+@media(max-width:650px){
+ .quick32{grid-template-columns:1fr;gap:8px}
+ .quick32 a{grid-template-columns:auto 1fr;align-items:center;gap:0 16px;padding:12px 15px}
+ .quick32 small{grid-column:2}
+ .v2 .topic{flex-wrap:wrap}
+ .v2 .topic>.stretch{min-width:135px}
+ .v2 .tabs{flex-wrap:wrap}
+ .v2 .tabs button{min-width:72px}
+}
+
+
+/* 3.3 公开文字只覆盖授课页和独立投屏的课件区域。 */
+.v2 .slide{position:relative;isolation:isolate;overflow:hidden}
+.v2 .flowLayer{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;user-select:none}
+.v2 .flight{position:absolute;left:0;white-space:nowrap;display:block;width:max-content;max-width:none;
+ font:750 clamp(18px,1.55vw,27px)/1.35 "Microsoft YaHei",system-ui,sans-serif;
+ color:#fff;letter-spacing:.025em;will-change:transform;
+ text-shadow:0 2px 4px #042821,1px 1px 2px #01251d,-1px -1px 2px #01251d,0 0 6px #052119;
+ animation:cfGlide 8s linear both}
+.v2 .flight[data-lane="1"]{color:#ffe697}
+.v2 .flight[data-lane="2"]{color:#aef5e2}
+.v2 .flight[data-lane="3"]{color:#ffdbd8}
+.v2 .project .flight{font-size:clamp(24px,2.6vw,52px)}
+@keyframes cfGlide{from{transform:translateX(100vw)}to{transform:translateX(-105%)}}
+@supports (width:1cqw){
+ .v2 .flowLayer{container-type:inline-size}
+ .v2 .flight{animation-name:cfSlideGlide}
+ @keyframes cfSlideGlide{from{transform:translateX(100cqw)}to{transform:translateX(-105%)}}
+}
+.v2 .liveStrip{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#e5f3ea;flex-wrap:wrap}
+.v2 .liveStrip p{flex:1;min-width:9em;font-size:14px}
+.v2 .quickMod{margin-top:12px}
+.v2 .quickMod .topic{border-top:1px solid var(--line);padding:10px 0}
+.v2 .project .slide{min-height:72vh}
+.v2 #liveNotice{font-size:14px;color:#81521b}
+.v2 .dmTip{margin-top:8px;line-height:1.6;color:#436965}
+@media (prefers-reduced-motion:reduce){
+ .v2 .flight{animation-name:cfQuiet;white-space:normal;max-width:94%;left:3%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ @keyframes cfQuiet{0%,86%{opacity:1}100%{opacity:0}}
+}
+
+main#demo{width:min(1110px,94%);margin:0 auto;padding:24px 0 55px}
+#demo header,#demo .tools,.demoform,.modrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#demo header{margin-bottom:21px}#demo .brand{font-size:21px;font-weight:800;letter-spacing:-.4px}
+#demo .brand span{display:inline-block;margin-right:9px;background:#146b60;color:#fff;border-radius:12px;padding:5px 12px}
+#demo .slide{min-height:clamp(330px,51vh,560px);display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,6vw,80px)}
+#demo .slide h2{font-size:clamp(25px,4vw,48px)}#demo .slide p{font-size:clamp(17px,2vw,26px)}
+#demo .flight{font-size:clamp(19px,2.1vw,34px)}
+#demo button,#demo input{cursor:pointer;border-radius:12px;padding:10px 17px;font:inherit;min-height:46px;font-weight:600;color:#19584d;background:white;border:1px solid #c9dcd4}
+#demo button:hover:not(:disabled){background:#dcede2}#demo button:disabled{opacity:.55;cursor:default}
+#demo .send{background:#156a5d;color:#fff}#demo .send:hover{background:#134c45}
+#demo input{flex:1 1 200px;cursor:text;font-weight:400;min-width:0}
+#demo .sheet{padding:20px 24px;margin-top:20px}#demo .demoform{margin-top:12px}
+#demo .modrow{border-top:1px solid #d6e6df;padding:10px 0}#demo .modrow span{flex:1;min-width:100px}
+#demo .tools{justify-content:flex-start}#demo .pill{margin-right:auto}#demo #recent{margin-top:14px}
+#demo .footer{margin-top:18px;font-size:14px}
+</style></head><body class="v2"><main id="demo">
+<header><div class="brand"><span>CF</span>ClassFlow 3.3</div><small>离线互动预览　/　教师授课视角</small></header>
+<div id="stage"><article class="slide"><div class="line"><span>第 3 章　/　需求分析</span><span id="page"></span></div><h2 id="heading"></h2><p id="question"></p><div class="hint" id="tip"></div><div class="flowLayer" id="layer" aria-hidden="true"></div></article></div>
+<div class="tools"><span class="pill" id="indicator"></span><button id="next">下一页</button><button id="sample">试发三条</button><button id="clear">仅清屏</button><button id="gate"></button></div>
+<section class="sheet"><b>模拟学生发言</b>
+<form class="demoform" id="form"><input id="phrase" required maxlength="200" placeholder="输入一句虚构的课堂发言" aria-label="公开弹幕" autocomplete="off"><button id="send" class="send">发送弹幕</button></form>
+<p id="result" role="status" class="help"></p><div id="recent"></div></section>
+<p class="footer">本页将两个角色放在一起方便试用，不联网、不保存。正式课堂需教师手动开放，学生端不显示弹幕。投屏时只分享独立投屏页。若系统启用了减少动态效果，文字将短暂静态显示。</p>
+<script>
+// 每个课件有自己的弹幕层。保留在途节点，收到重复快照时不会重新播放。
+(function(){
+ 'use strict';
+ window.mountFlow=function(layer){
+   let generation='',highest=0,timer,queue=[],lane=0;
+   const items=new Map();
+   const remove=id=>{items.get(id)?.remove();items.delete(id);};
+   function reset(){
+     clearTimeout(timer);queue=[];lane=0;
+     for(const id of items.keys())remove(id);
+   }
+   function pump(){
+     clearTimeout(timer);
+     const width=layer.clientWidth||900;
+     const height=layer.clientHeight||320;
+     const tracks=height<220?2:height<360?3:4;
+     const safe=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+     const now=Date.now();
+     while(queue.length){
+       const next=queue[0];
+       if(now-next.arrived>12000){queue.shift();continue;}
+       let index=-1;
+       for(let i=0;i<tracks;i++){
+         const n=(lane+i)%tracks;
+         if(!Array.from(items.values()).some(el=>+el.dataset.lane===n)){index=n;break;}
+       }
+       if(index<0)break;
+       lane=(index+1)%tracks;queue.shift();
+       const node=document.createElement('span');
+       node.className='flight';node.dataset.lane=index;node.dataset.message=next.id;
+       node.textContent=next.content;
+       node.style.top=(6+index*76/tracks)+'%';
+       layer.appendChild(node);items.set(next.id,node);
+       const length=node.offsetWidth||Math.max(120,next.content.length*20);
+       const seconds=safe?5:Math.min(24,Math.max(5,(width+length)/Math.max(95,width/7)));
+       node.style.animationDuration=seconds+'s';
+       const done=()=>{
+         if(items.get(next.id)!==node)return;
+         remove(next.id);pump();
+       };
+       node.addEventListener('animationend',done,{once:true});
+       setTimeout(done,seconds*1000+350);
+     }
+     if(queue.length)timer=setTimeout(pump,350);
+   }
+   function refresh(posts,scene){
+     if(generation!==scene){reset();generation=scene;}
+     const valid=new Set(posts.map(p=>p.id));
+     for(const id of items.keys())if(!valid.has(id))remove(id);
+     queue=queue.filter(p=>valid.has(p.id));
+     for(const post of posts){
+       if(post.id<=highest)continue;
+       highest=post.id;
+       queue.push({...post,arrived:Date.now()});
+     }
+     // 高峰时优先展示最新文字，不长时间堆积在下一页。
+     if(queue.length>24)queue=queue.slice(-24);
+     pump();
+   }
+   return {refresh,reset};
+ };
+})();
+
+const el=id=>document.getElementById(id),flow=window.mountFlow(el('layer'));
+const slides=[["两行名单，一位学生？", "同一个学号出现在第 2 行和第 5 行。直接计算行数会怎样影响出勤率？", "先确认统计单位。名单的行数不一定等于学生人数。"], ["从现象到需求", "作为任课教师，我希望在导入前定位重复学号，以便核对来源，避免重复计入出勤。", "找出这句话里的使用者、目标和理由。"], ["把规则写清楚", "先保留学号开头的 0，再比较学号。出现重复时标出所有相关行，默认只导入第一条有效记录。", "如果两条记录的姓名不同，教师应先回到原表核对。"], ["设计一个验收例子", "输入 3 行有效记录，学号依次为 00000001、00000002、00000001。预览应该标出哪些行？", "想一想，导入汇总中的成功行数与跳过行数之和应该是多少？"]];
+let page=0,open=true,round=0,seq=0,posts=[];
+function draw(){
+ el('indicator').textContent=open?'● 已开放 · 正文直接飘过':'已关闭';
+ el('gate').textContent=open?'关闭并清屏':'开放弹幕';
+ for(const id of ['phrase','send','clear','sample'])el(id).disabled=!open;
+ el('page').textContent=(page+1)+' / '+slides.length;
+ ['heading','question','tip'].forEach((k,i)=>el(k).textContent=slides[page][i]);
+ flow.refresh(posts,round);
+ el('recent').replaceChildren();
+ posts.slice(-4).reverse().forEach(p=>{
+  const row=document.createElement('div'),s=document.createElement('span'),b=document.createElement('button');
+  row.className='modrow';s.textContent=p.content;b.textContent='撤下';
+  b.onclick=()=>{posts=posts.filter(x=>x.id!==p.id);draw();el('result').textContent='已撤下这条弹幕。'};
+  row.append(s,b);el('recent').append(row);
+ });
+}
+function post(text){if(!open||!text.trim())return;posts.push({id:++seq,content:text.trim()});draw();el('result').textContent='已发送。下方可撤下最近的发言。'}
+function clearAll(){posts=[];round++;draw();el('result').textContent=open?'已清屏，仍可发送。':'已关闭弹幕。'}
+el('form').onsubmit=e=>{e.preventDefault();post(el('phrase').value);el('phrase').value=''};
+el('gate').onclick=()=>{open=!open;clearAll()};
+el('clear').onclick=clearAll;
+el('next').onclick=()=>{page=(page+1)%slides.length;clearAll();el('result').textContent='已翻页。'};
+el('sample').onclick=()=>{
+ if(!open)return;clearAll();
+ const stamp=round;
+ ['先看看学号是不是重复了','可以再讲一下分母吗？','同名的同学不能直接合并！'].forEach((s,i)=>setTimeout(()=>{if(open&&stamp===round)post(s)},i*620));
+};
+draw();el('sample').click();
+</script></main></body></html>
