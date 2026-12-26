@@ -1,0 +1,4 @@
+*.cmd text eol=crlf
+*.csv -text
+*.js text eol=lf
+*.py text eol=lf

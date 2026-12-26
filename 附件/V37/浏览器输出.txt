@@ -1,0 +1,11 @@
+UI-01 js: PASS import 1330 1315
+UI-02 js: PASS multi 1330 1315
+UI-03 js: PASS empty 1330 1330
+UI-04 js: PASS attcsv 1330 1315
+UI-05 js: PASS essay 375 360
+UI-06 js: PASS blank 375 360
+UI-07 js: PASS publish 1330 1315
+UI-08 js: PASS rename 1330 1315
+UI-09 js: PASS noQ 1330 1330
+UI-10 js: PASS publish answer close CSV
+UI-10 js: PASS round 1330 1315

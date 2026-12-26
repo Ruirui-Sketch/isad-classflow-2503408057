@@ -1,0 +1,11 @@
+local-only/
+__pycache__/
+*.pyc
+*.sqlite*
+选课名单.json
+*.log
+.env
+.DS_Store
+
+考勤名单-*.csv
+*文字明细-*.csv

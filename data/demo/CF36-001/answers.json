@@ -1,0 +1,58 @@
+[
+  {
+    "q": 1,
+    "ref": "S006",
+    "at": 1799999965000,
+    "choice": 0,
+    "final": false
+  },
+  {
+    "q": 1,
+    "ref": "S002",
+    "at": 1799999970000,
+    "choice": 0,
+    "final": true
+  },
+  {
+    "q": 1,
+    "ref": "S003",
+    "at": 1799999970001,
+    "choice": 0,
+    "final": true
+  },
+  {
+    "q": 1,
+    "ref": "S004",
+    "at": 1799999970002,
+    "choice": 0,
+    "final": true
+  },
+  {
+    "q": 1,
+    "ref": "S005",
+    "at": 1799999970003,
+    "choice": 0,
+    "final": true
+  },
+  {
+    "q": 1,
+    "ref": "S006",
+    "at": 1799999970004,
+    "choice": 1,
+    "final": true
+  },
+  {
+    "q": 2,
+    "ref": "S001",
+    "at": 1800000000000,
+    "choice": 1,
+    "final": false
+  },
+  {
+    "q": 2,
+    "ref": "S001",
+    "at": 1800000000000,
+    "choice": 0,
+    "final": true
+  }
+]

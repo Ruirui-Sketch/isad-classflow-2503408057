@@ -1,0 +1,56 @@
+[
+  {
+    "ref": "S001",
+    "status": "正常",
+    "loss": 0,
+    "pending": false,
+    "signin": 1800000000000,
+    "signout": 1800000062000,
+    "verified": false
+  },
+  {
+    "ref": "S002",
+    "status": "正常",
+    "loss": 0,
+    "pending": true,
+    "signin": 1799999580000,
+    "signout": null,
+    "verified": false
+  },
+  {
+    "ref": "S003",
+    "status": "请假",
+    "loss": 0,
+    "pending": false,
+    "signin": 1799999940000,
+    "signout": null,
+    "verified": true
+  },
+  {
+    "ref": "S004",
+    "status": "正常",
+    "loss": 0,
+    "pending": true,
+    "signin": 1799999700000,
+    "signout": null,
+    "verified": false
+  },
+  {
+    "ref": "S005",
+    "status": "正常",
+    "loss": 0,
+    "pending": true,
+    "signin": 1799999820000,
+    "signout": null,
+    "verified": false
+  },
+  {
+    "ref": "S006",
+    "status": "正常",
+    "loss": 0,
+    "pending": true,
+    "signin": 1799999530000,
+    "signout": null,
+    "verified": false
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "session": 1,
+  "start": 1799999520000,
+  "end": 1800000062000,
+  "version": 1,
+  "counts": {
+    "roster": 6,
+    "attendance": 6,
+    "questions": 2,
+    "answers": 8,
+    "messages": 2,
+    "statistics": 2,
+    "corrections": 3,
+    "changes": 2,
+    "feedback": 1
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "at": 1800000060000,
+    "visible": false,
+    "length": 5,
+    "content": "已省略"
+  },
+  {
+    "id": 2,
+    "at": 1800000062000,
+    "visible": true,
+    "length": 5,
+    "content": "请再讲一次"
+  }
+]

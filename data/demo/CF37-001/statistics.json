@@ -1,0 +1,69 @@
+[
+  {
+    "q": 1,
+    "n": 5,
+    "counts": [
+      4,
+      1
+    ],
+    "rate": 20.0,
+    "alert": "建议重讲，集中误选 A",
+    "rosterSize": 6,
+    "participationPct": 83.33
+  },
+  {
+    "q": 2,
+    "n": 3,
+    "counts": [
+      3,
+      2,
+      1
+    ],
+    "rate": 66.67,
+    "alert": "不足 5 人，先收集更多反馈",
+    "rosterSize": 6,
+    "participationPct": 50.0
+  },
+  {
+    "q": 3,
+    "n": 3,
+    "counts": [
+      2,
+      1
+    ],
+    "rate": 66.67,
+    "alert": "不足 5 人，先收集更多反馈",
+    "rosterSize": 6,
+    "participationPct": 50.0
+  },
+  {
+    "q": 4,
+    "n": 3,
+    "counts": [],
+    "rate": 66.67,
+    "alert": "填空按参考答案自动比对，支持多个答案用 / 分隔",
+    "rosterSize": 6,
+    "participationPct": 50.0
+  },
+  {
+    "q": 5,
+    "n": 3,
+    "counts": [],
+    "rate": null,
+    "alert": "简答论述题，需教师人工评阅，已收集 3 份文字作答",
+    "rosterSize": 6,
+    "participationPct": 50.0
+  },
+  {
+    "q": 6,
+    "n": 3,
+    "counts": [
+      2,
+      1
+    ],
+    "rate": null,
+    "alert": "意见反馈，免计分",
+    "rosterSize": 6,
+    "participationPct": 50.0
+  }
+]
